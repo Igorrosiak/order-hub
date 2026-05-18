@@ -1,0 +1,15 @@
+{
+  "name": "@order-hub/schemas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Schemas Zod canônicos compartilhados entre backend e frontend",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  }
+}

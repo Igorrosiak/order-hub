@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "react-day-picker/style.css" layer(base);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tailwind v4 — tokens semânticos shadcn-style via @theme.
+ * Cores em oklch para melhor consistência visual em modo claro/escuro.
+ */
+@theme {
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.145 0 0);
+  --color-primary: oklch(0.205 0 0);
+  --color-primary-foreground: oklch(0.985 0 0);
+  --color-secondary: oklch(0.97 0 0);
+  --color-secondary-foreground: oklch(0.205 0 0);
+  --color-muted: oklch(0.97 0 0);
+  --color-muted-foreground: oklch(0.556 0 0);
+  --color-accent: oklch(0.97 0 0);
+  --color-accent-foreground: oklch(0.205 0 0);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: oklch(0.985 0 0);
+  --color-warning: oklch(0.769 0.188 70.08);
+  --color-warning-foreground: oklch(0.145 0 0);
+  --color-success: oklch(0.6 0.16 142);
+  --color-success-foreground: oklch(0.985 0 0);
+  --color-border: oklch(0.922 0 0);
+  --color-input: oklch(0.922 0 0);
+  --color-ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  :root.dark {
+    --color-background: oklch(0.145 0 0);
+    --color-foreground: oklch(0.985 0 0);
+    --color-card: oklch(0.205 0 0);
+    --color-card-foreground: oklch(0.985 0 0);
+    --color-primary: oklch(0.985 0 0);
+    --color-primary-foreground: oklch(0.205 0 0);
+    --color-secondary: oklch(0.269 0 0);
+    --color-secondary-foreground: oklch(0.985 0 0);
+    --color-muted: oklch(0.269 0 0);
+    --color-muted-foreground: oklch(0.708 0 0);
+    --color-accent: oklch(0.269 0 0);
+    --color-accent-foreground: oklch(0.985 0 0);
+    --color-destructive: oklch(0.55 0.22 25);
+    --color-destructive-foreground: oklch(0.985 0 0);
+    --color-warning: oklch(0.72 0.18 70);
+    --color-warning-foreground: oklch(0.145 0 0);
+    --color-success: oklch(0.62 0.16 142);
+    --color-success-foreground: oklch(0.985 0 0);
+    --color-border: oklch(0.27 0 0);
+    --color-input: oklch(0.27 0 0);
+    --color-ring: oklch(0.55 0 0);
+  }
+
+  /*
+   * Sinaliza pro browser renderizar controles nativos (date picker icon,
+   * scrollbars, etc) no esquema correto. Sem isso o ícone do
+   * <input type="date"> some em dark mode.
+   */
+  :root {
+    color-scheme: light;
+  }
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", sans-serif;
+  }
+}
+
+/* Waveform bars do MicButton durante gravação. */
+@keyframes waveform-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.animate-waveform-bar {
+  animation: waveform-bar 0.8s ease-in-out infinite;
+  transform-origin: center;
+}

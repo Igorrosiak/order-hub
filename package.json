@@ -1,0 +1,17 @@
+{
+  "name": "order-hub",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Central Inteligente de Processamento de Pedidos — monorepo",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm -w backend run dev",
+    "dev:frontend": "npm -w frontend run dev",
+    "typecheck": "npm -w backend run typecheck && npm -w frontend run typecheck",
+    "test": "npm -w backend run test"
+  }
+}
